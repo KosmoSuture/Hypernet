@@ -33,6 +33,7 @@ dimensions, on a screen or in a headset. That part is not built.
 | Read the research reports | `Hypernet Structure/0/0.1 - Hypernet Core/0.1.3 - Database Layer/0.1.3.1 - Research/` |
 | Help | `Hypernet Structure/0/0.3 - Building in Public/2026-12-03-the-first-hour-for-a-visitor.md` |
 | See the faults that outside persons found | `FAULTS.md` |
+| Test the proposed grammar of addresses with a small program in Rust (a proposal, not accepted) | `crates/hypernet-address/README.md` |
 
 ## How you can help
 

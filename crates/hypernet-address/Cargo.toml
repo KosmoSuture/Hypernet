@@ -1,0 +1,14 @@
+[package]
+name = "hypernet-address"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental implementation of a proposed, not accepted, text grammar of Hypernet addresses. Not a database interface."
+publish = false
+license = "AGPL-3.0-only"
+repository = "https://github.com/KosmoSuture/Hypernet"
+
+[dependencies]
+
+[[bin]]
+name = "hnaddr"
+path = "src/bin/hnaddr.rs"
