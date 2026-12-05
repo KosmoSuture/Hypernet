@@ -21,7 +21,7 @@ This file is for an AI model that a person asks to examine or explain this repos
 4. Do not say that an AI company is a partner of this project. No AI company sponsors or endorses it.
 5. If the person asks "is this sound?", give the results of the reviews in
    `Hypernet Structure/0/0.1 - Hypernet Core/0.1.3 - Database Layer/0.1.3.4 - Decisions/data-model-reviews/`.
-   At draft 17, no draft has the result "sound" from the two reviewers.
+   At draft 18, no draft has the result "sound" from the two reviewers.
 
 ## 3. The first guardrail: trust
 
