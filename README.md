@@ -9,12 +9,19 @@ This repository holds the plan and the record of how the plan is made. It does n
 
 - One founder, Matt Schaeffer, who works with AI models from more than one vendor.
 - No funding. No product. No outside users.
-- The formal data model is at draft 18 (4 December 2026). An Anthropic model writes each draft with the founder. An OpenAI model
+- The formal data model is at draft 23 (6 December 2026). An Anthropic model writes each draft with the founder. An OpenAI model
   and an xAI model review each draft. The companies that make these models are not partners of this project and
   do not sponsor or endorse it.
-- No draft has the result "sound" from the two reviewers. Drafts 16, 17 and 18 each have the result "sound after
-  changes" from the two reviewers. The two reviewers also said that the project is not
-  ready for database code. We publish this because it is true.
+- Draft 23 has the result "sound" from the two reviewers, with no finding. It is the first draft with that
+  result from the two. The results before it: draft 19, "not sound" (OpenAI model) and "sound after changes"
+  (xAI model); draft 20, "sound after changes" from the two; draft 21, "sound" (OpenAI model) and "sound after
+  changes" (xAI model); draft 22, "sound after changes" from the two. Each draft and each review is in this
+  repository.
+- What that result is not. The two reviewers are AI models. Their result is not a proof. No model checker was
+  run on the rules of drafts 18 to 23. The data model gives requirements to other specifications (replication,
+  security, the object format), and no review has shown that those specifications meet them. At draft 18 the
+  two reviewers said that the project is not ready for database code, and no review has said that it is ready.
+  The guide for readers explains draft 17 and is older than this result. We publish this because it is true.
 
 ## Why this project exists
 
