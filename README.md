@@ -21,7 +21,7 @@ This repository holds the plan and the record of how the plan is made. It does n
   run on the rules of drafts 18 to 23. The data model gives requirements to other specifications (replication,
   security, the object format), and no review has shown that those specifications meet them. At draft 18 the
   two reviewers said that the project is not ready for database code, and no review has said that it is ready.
-  The guide for readers explains draft 17 and is older than this result. We publish this because it is true.
+  The guide for readers (draft 12) explains draft 23. Three AI models compared it with the data model and gave the result "sound". That is a result about the explanation, not about the design. We publish this because it is true.
 
 ## Why this project exists
 
