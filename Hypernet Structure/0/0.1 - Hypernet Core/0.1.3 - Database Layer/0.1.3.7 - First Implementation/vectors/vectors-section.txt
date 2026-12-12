@@ -1,0 +1,308 @@
+### 12.1 Self-check of the tool
+
+The tool printed this block before it made the vectors. Each line is a test that passed.
+
+```
+ok  HN-CBOR-1, 0.1.3.3.1 section 3.1.1: 15 of 15 vectors reproduced (3 accept, 12 reject)
+ok  H_d, 0.1.3.3.1 section 3.2.1: 2 of 2 fixtures reproduced
+ok  Address bytes, 0.1.3.3.1 section 2.3: 5 of 5 number examples reproduced
+ok  Ed25519, RFC 8032 section 7.1: TEST 1, TEST 2 and TEST 3 reproduced (public key, signature, accept; a changed message: reject)
+ok  ChaCha20-Poly1305, RFC 8439 sections 2.3.2, 2.5.2 and 2.8.2: block, Poly1305 tag and AEAD reproduced
+ok  Order of D2 (section 3.4): 4000 addresses sorted by D2 and sorted by bytes gave one sequence; 200000 pairs agreed on "before" and on "is a prefix"
+ok  Round trip: each of the 4000 addresses decoded to itself from bytes and from text
+ok  Form rules of drafts 3 to 17: 98 inputs gave the stated stable error; 13 inputs were accepted
+```
+
+### 12.2 Addresses in the order of D2 (complete)
+
+| No. | Canonical text | Binary form (hex) |
+|---|---|---|
+| 1 | `0` | `10` |
+| 2 | `0.4.1` | `1011041101` |
+| 3 | `0.99.1` | `1011631101` |
+| 4 | `1` | `1101` |
+| 5 | `1.0` | `110110` |
+| 6 | `1.1` | `11011101` |
+| 7 | `1.1.0` | `1101110110` |
+| 8 | `1.1.300` | `1101110112012c` |
+| 9 | `1.2` | `11011102` |
+| 10 | `1.5` | `11011105` |
+| 11 | `1.5.7` | `110111051107` |
+| 12 | `1.5.~0c51463470b449b90e26e419a6b1001e` | `110111057e0c51463470b449b90e26e419a6b1001e` |
+| 13 | `1.5.~4a0ff8edc9a28931aa7c128fc09ac7bc` | `110111057e4a0ff8edc9a28931aa7c128fc09ac7bc` |
+| 14 | `1.5.~4a0ff8edc9a28931aa7c128fc09ac7bc.3` | `110111057e4a0ff8edc9a28931aa7c128fc09ac7bc1103` |
+| 15 | `1.10` | `1101110a` |
+| 16 | `1.255` | `110111ff` |
+| 17 | `1.256` | `1101120100` |
+| 18 | `1.65536` | `110113010000` |
+| 19 | `1.18446744073709551615` | `110118ffffffffffffffff` |
+| 20 | `2` | `1102` |
+
+The list is in the order of D2, and the binary forms are in ascending bytewise order. The tool tests the two statements. The file has 19 texts and byte strings that a decoder rejects, each with its stable error.
+
+**Order vectors added in draft 8** (asked by 0.1.3.7.2). In D2 order and in bytewise order. In an address, 23 and 24 are both one byte of value (`11 17`, `11 18`); in HN-CBOR-1 a uint 23 is one byte (`17`) and 24 is two bytes (`18 18`). Rows 1 to 3 and rows 6 to 7 are prefix pairs of two lengths: the shorter address is first, and its bytes are a prefix of the longer one.
+
+| No. | Text | Binary form (hex) | Prefix of the next row |
+|---|---|---|---|
+| 1 | `1.23` | `11011117` | yes |
+| 2 | `1.23.24` | `110111171118` | yes |
+| 3 | `1.23.24.0` | `11011117111810` | no |
+| 4 | `1.24` | `11011118` | no |
+| 5 | `1.255` | `110111ff` | no |
+| 6 | `1.256` | `1101120100` | yes |
+| 7 | `1.256.23` | `11011201001117` | no |
+
+In item order (4.3), the uints 23 and 24 sort as `17` before `1818`, which is the order of the numbers: the first byte of a CBOR uint gives its length, so a shorter form is a smaller number. The role order compares two ordinals as numbers (23 before 24), not by these bytes.
+
+### 12.3 TEST keys and TEST values
+
+These are TEST keys. Each person can compute the secret seeds. Do not use them in a database.
+
+| Keeper | Binary address | Secret seed = SHA-256 of the ASCII text | Public key (hex) |
+|---|---|---|---|
+| `0.99.1` | `1011631101` | `hn/db/TEST-KEY/1` | `ff00b447630b7ed39498c29d5dd6896d64650b3742aed37797cc698cae0f4063` |
+| `0.99.2` | `1011631102` | `hn/db/TEST-KEY/2` | `9df681e4d00660aa3c02dfd871901204c414bf7ebfce3da6f90125d46dadd9b7` |
+
+Each TEST value that takes the place of a random value is the first bytes of SHA-256 of the ASCII text `hn/db/TEST-RANDOM/` and a label (the tool gives each label).
+
+### 12.4 The TEST genesis manifest
+
+| Root type | Name | Made class (leaf 7) | Payload (hex) | Root record: bytes; record digest |
+|---|---|---|---|---|
+| `0.4.1` | `identity` | 3 (identity) | `6964656e746974792074797065` | 302; `01dbe76d761cf0d163e3429f629f7955b7b3832e22fc9145a497009cfa2539fef2` |
+| `0.4.2` | `object` | 1 (object) | `6f626a6563742074797065` | 302; `01aa2bec81f8b229ef909c7770190fb6ba3636d6f1d6c4147c7a7b90f5184a42c0` |
+| `0.6.1` | `relates` | 2 (link) | `83011820a30082a6006466726f6d0101020103f40481020501a60062746f0101020103f4048104050201810105f4` | 302; `01e2cb701281046a39953fd9df9cc9602c34c40b04e1632621f0fe0bbcd6af4825` |
+| `0.6.2` | `holds-name` | 2 (link) | `83011820a30082a60066686f6c6465720101020103f40481020501a700646e616d650101020103f4048201814510110411020501060101810105f5` | 302; `0126bc31c0a2d6cf439e7f0d4634a75a6a9a52ebdf8d39da3d1672f700f9a1bea7` |
+
+The payloads of `0.4.1` and `0.4.2` are the ASCII texts `identity type` and `object type`. The payloads of `0.6.1` and `0.6.2` are link type records (section 9.1). Each root record has the leaf of kind 7 (its made class) as its fourth leaf.
+
+The complete TEST genesis manifest has 1614 bytes. Its first 32 bytes are `830110a2008484830101a70045101104110101582101a263779158daab548754`. The complete bytes are in `vectors/vectors-output.txt`.
+
+**The TEST database digest** (`H_d("hn/db/database/v1", manifest)`): `0126d2ce092ebb82e6bc90e7f179fb8b0ba5fc3888845ffb3758bb96c40c476832`
+
+**The identity of the TEST first range** (section 10.7): `75da77d188188607e54c2e854cbf2032`
+
+### 12.5 One record of each kind: a TEST log of 15 positions
+
+The author of draft 2 made this log by hand from DM D36a; 0.1.3.7.2 confirmed it by reading. The log follows policy form 1 of 0.1.3.7.4, draft 1: each participant has the keeper of the link (`0.99.1`), thus form 1 gives "yes" (its step P8). The complete bytes are in the file.
+
+| Pos. | Record | Bytes | Record digest |
+|---|---|---|---|
+| 1 | Object `1.5`, version 1 (type `0.4.2`, keeper `0.99.1`) | 487 | `01ee86e08a3048e30925a92f658c38ab46fdd1221b339c5af54f6d0aa10a2581f8` |
+| 2 | Object `1.6`, version 1 (keeper `0.99.1`) | 487 | `01ddd6d5f262240426a9a0d173aceff7f37521505505d0e3ccc3644f67917f4f07` |
+| 3 | Object `1.5`, version 2, "active" | 270 | `014a12492e021138fe018950c7d7e82f177dea6f7b88131b82870992742d16e5b8` |
+| 4 | Link, version 1, "proposed": type `0.6.2`, rank 1, `holder` = `1.5`, `name` = `1.6` | 774 | `011cb8f16d97dc1c4ee7b2d2a23c0a419c2dd79f227f8b85e75c44bac156d4639f` |
+| 5 | Disposition of `1.6`: "reserved" (D36a, item 5; automatic; first of its sequence) | 187 | `01d9e235acd98bb1a561db10afb1740762384cf95493e48b60bf643ad06c485389` |
+| 6 | Disposition of `1.5`: "refused" (item 6; automatic) | 187 | `019def4408034fa8b6dd3773958dc76e860da154c64b03c3a006eda35a75b6210e` |
+| 7 | Link, version 2, "active"; it cites the "reserved" record | 342 | `01fbac9cd2111f7d5d30068a032283e27e68c858c80a87214fda5d18a1916e33b5` |
+| 8 | Disposition of `1.6`: "accepted" (item 4; automatic) | 278 | `01bfccb26a59bc513d9790b06951cc92de386a19485184a309e3fe60237993a4c3` |
+| 9 | Disposition of `1.5`: "accepted" (item 5; automatic) | 278 | `01fc3931728fc253171a0edca021c2f857d78ac4f85b00a01d6cb296e32aaf9468` |
+| 10 | Disposition of `1.6`: "ended", purpose "withdraw", signed by `0.99.1` (item 1) | 334 | `01a9bd785f4ec016656f65f02f51e6370a5614c252ae5deb6de7f8a87d2427741e` |
+| 11 | Link, version 3, "ended" by a cause (D29, case 2); no signature | 234 | `015b1e50398a2d4ac8b5d663a37fca5db4cd34f8b288301eea13de375f4edef126` |
+| 12 | Disposition of `1.5`: "refused" (item 3; automatic) | 223 | `019ff5e6c2da75a5c1e185d4f66db4e581e145d26cdb4ae5e9a6ce5f2e223e5948` |
+| 13 | Object `1.5`, version 3, "ended", signed | 270 | `01d8bbd7e2332614e3535415546f94afb541ad40a5c693a542070837fd4ab0bb3e` |
+| 14 | Erase record of `1.5` | 105 | `010b2c20d3a566bbb44e9b8ff6913e0578adb3c66c5ce03c7059361da2e9a3a189` |
+| 15 | Group, member 1: object `1.8`, version 1. It cites also the named version of condition 1 | 580 | `01af35fafde8547d07b307242a4272e8cb7a9967cdd90ef28140f6d5ccfe286f45` |
+| 15 | Group, member 2: object `1.6`, version 2 | 308 | `01710648c456aae6b4961d1af8128ffaa5dc04d6c596cb55174e5ff00cdeb36b72` |
+
+**The group of position 15.** The envelope has 205 bytes: kind 1, the conditions "version: `1.6`, 1" and "absent: `1.8`", and `[idd, hdr]` of the two members. Its first 32 bytes are `830104a300010182830144110111060182024411011108028282582101a01ebf`. The group digest G is `01a40644c9d84ed07afc446b4cede5bcd3aeab212a67b0d5c979439dbec90bde07`. Each member holds G in key 7 and its place in key 8.
+
+**One small record, complete: the erase record of position 14.**
+
+```
+830103a40044110111050158210181c316cbaf1dc57742959625f420fa1d889f7ae081f9298202a7667b51daabd40281
+84015075da77d188188607e54c2e854cbf20320d582101d8bbd7e2332614e3535415546f94afb541ad40a5c693a54207
+0837fd4ab0bb3e0304
+```
+
+| Bytes | Meaning |
+|---|---|
+| `83 01 03` | An array of 3 items: `fmt` 1, `kind` 3 |
+| `a4` | The body: a map of 4 keys |
+| `00 44 11011105` | Key 0, `addr`: a byte string of 4 bytes, the address `1.5` |
+| `01 58 21 0181c316...` | Key 1, `idd`: a byte string of 33 bytes |
+| `02 81 84015075da77...` | Key 2, `causes`: an array of 1 cause, of form 1: `84 01`, the range (`50` and 16 bytes), the position (`0d` = 13), the record digest of position 13 (`58 21` and 33 bytes) |
+| `03 04` | Key 3, `height`: 4 |
+
+### 12.6 The four forms of a cause, and one set of causes (complete)
+
+The bytes of each cause are in the file.
+
+
+In item order, a set of these four causes has the order: form 0, form 3, form 1, form 2. Its digest is `019458a81e96686c32827bfdcc3f34fc10caacbc89057a31fe64bf5ed8fbc8f848`. The digest of the empty set (bytes `80`) is `0112142c4247f97662a392ee57ab0cf215b321832b71205557b9231041af9a5c83`. This set shows the order only. No valid record has these four causes together.
+
+### 12.7 One identity tree, complete: the link of position 4
+
+The bytes of each leaf are in the file.
+
+| Leaf | Kind | Leaf digest |
+|---|---|---|
+| 0 | 1 | `013ef257eb1c4f3661dd72478f72da33d9c424ed9b4916fbb4d2dc04158f413a0c` |
+| 1 | 2 | `01110ab9b7b57ff83a7f0e41989912502c5852721b8b996063e31c70e9b49e408e` |
+| 2 | 3 | `01b22b05a06b0f091574d039f937855daa58e2294bf2b3aa53cfcda74073866954` |
+| 3 | 4 | `01bd4b365959f0a3a035bcc52e324c039c3af66b80a285ab890cf884e4ad00571e` |
+| 4 | 5 | `01f3e24dec96ef1122b8f775c5cdaeed0e1328d7105e4e81d49dcd39eb5c03a991` |
+| 5 | 6 | `01479c1e612399cf7e825ac6acd1d204e48f6af9d03914ba95ee5f65d123baa78a` |
+| 6 | 6 | `01f124e198e14fe9b7b5adff2072e97dfc6cf66f9f936f8de829be8a12f0a6bc14` |
+
+| Node (leaves that it covers) | Node digest |
+|---|---|
+| 0 to 1 | `01297629d9e58ebd2cbf2a77ab6888a1f92c25232bc22e2f0c200dc77ae74f4297` |
+| 2 to 3 | `013152f19c855fb7f8aa3f05f68ce441ea5e86492699acc045416e5c46d50aceb3` |
+| 0 to 3 | `01f857bdef1cf736a1bfa29ce5f9658b7dce91fa44794ee73d10aeae78e021fe4f` |
+| 4 to 5 | `01a71d5b582233d48d4ad6f741b6790601cd00e7026d6d3350dd01ac1579250366` |
+| 4 to 6 | `011440d7a72e4b57b6ac6bc30a72062510b4e51ac5d41b0a28acadb1b96a8792d7` |
+| 0 to 6 | `01016c808686482aa4f57ebe2ceee93a61bd438725d06b398bc5c1b3767fe1ac7e` |
+
+The top node covers leaves 0 to 6. The identity digest is `H_d("hn/db/id-root/v1", bytes of [7, top])` = `015d23ff4a1e370c63a44612042d229e2fdd12cb89c0ee14b03154f3b85186a50a`.
+
+A test by a holder of a part: a party holds leaf 6 (the role occurrence `name`), the number 7, the node digest of leaves 4 to 5 and the node digest of leaves 0 to 3. It computes the leaf digest, the node of leaves 4 to 6, the top node and the identity digest. The result is the identity digest above. The tool tests this.
+
+### 12.8 Signatures
+
+**One signature, complete: version 1 of `1.5` (position 1), signer `0.99.1`.** The bytes of the map M of section 8.3 (216 bytes):
+
+```
+a90058210126d2ce092ebb82e6bc90e7f179fb8b0ba5fc3888845ffb3758bb96c40c4768320101024510116311010358
+20ff00b447630b7ed39498c29d5dd6896d64650b3742aed37797cc698cae0f40630458210181c316cbaf1dc577429596
+25f420fa1d889f7ae081f9298202a7667b51daabd405a60001010202451011631101038201a0045821014efac5163f9f
+2f9f712da6345fc644531b16490329f80486e3c3a782de20d006050106582101df642e77b7acc08b97a1fad2cee370e7
+6b07b43ccf243d3519ef4961a5144df60701094411011105
+```
+
+The map has: key 0, the TEST database digest; key 1, `alg` 1; key 2, the signer `0.99.1`; key 3, the public key of `0.99.1`; key 4, the identity digest of `1.5`; key 5, the header; key 6, the digest of the set of causes (one cause: the root record of `0.4.2`); key 7, the height 1; key 9, the address `1.5` (new in draft 14). The signer `0.99.1` has no version, and a root record names it as a keeper: thus the record cites no version of it (DM D30, the exception).
+
+Message for Ed25519, `H_d("hn/db/sig-version/v1", M)`: `01ce47886814f5b5563c830876f490da41152f685f173ccde77f9ec23279fbaa1b`
+
+Signature: `3fbdc0ccf53f23bc59bee56215a4168eb9ad28e0cf61e1500f1906d5d5f16c511bc9c27992c9491e4dab245820931556e667fb25874cb1c6e4c1669ce987e604`
+
+| Other signed message | Bytes of M | Message (33 bytes) | Signature, first 32 bytes |
+|---|---|---|---|
+| Member 1 of the group (key 8 = G), signer `0.99.1` | 252 | `0199f2133fe716782891066b8b825c07cbfdaf56c34c4946c141df9f61d8cad5bf` | `786ef7cd043ea92a592bf0903d5a437b9de0a9a258a0baca816d86f0b9913fff` |
+| The withdrawal of position 10 (tag `hn/db/sig-disposition/v1`), signer `0.99.1` | 188 | `010e8c336fa9b20f119f9842b478f019827444aa1b05b2ae82bf9d704c2b12f079` | `5b0ff5e42b34165eb5ceea94463493c458bfec42f76aab7a20ab736c1af10cd4` |
+
+**Accept and reject.** Each row but rows 2, 2a and 2b uses the message above. The "lax test" has rules 4 and 5 only, and a decoder that reduces y modulo p and ignores the sign bit when x is 0. It shows why rules 1 to 3 are necessary. The key and the signature of each row are in the file.
+
+| Row | Case | HN-ED25519-STRICT-1 | Lax test |
+|---|---|---|---|
+| 1 | The signature above, with its message and its key | accept | accept |
+| 2 | The same signature and key. The message has a different database digest (the digest of the bytes `other`) | reject | reject |
+| 2a | The same signature and key. The envelope names `0.99.2` as the signer: the map then has key 2 = `0.99.2`, and the message changes | reject | reject |
+| 2b | The same signature and key. The record has `addr` `1.6` in place of `1.5`: the map then has key 9 = `1.6`, and the message changes (draft 14) | reject | reject |
+| 3 | The same message and key. Bit 0 of the first byte of the signature is changed | reject | reject |
+| 4 | The same signature and message. The key of `0.99.2` | reject | reject |
+| 5 | Rule 1. The same message and key. S is replaced by S + L | reject | accept |
+| 6 | Rule 3, key. The key is `0100...00` (the neutral point). R is `0100...00`. S is 0 | reject | accept |
+| 7 | Rule 3, R. The key of `0.99.1`. R is `0100...00` (small order). S is k times the secret number of the key | reject | accept |
+| 8 | Rule 2, key. The key is `eeff...ff7f` (y = p + 1: the neutral point in a form that is not canonical). R is `0100...00`. S is 0 | reject | accept |
+| 9 | Rule 2, R. The key of `0.99.1`. R is the byte `01`, 30 bytes `00`, and the byte `80` (y = 1, thus x = 0, with the sign bit 1). S is k times the secret number of the key | reject | accept |
+| 10 | Rule 3, R. The key of `0.99.1`. R is `0000...00` (y = 0: a point of order 4, in canonical form). S is 0 | reject | reject |
+| 11 | Rule 3, key, with S not 0 (draft 15). The key is `ecff...ff7f` (y = p - 1: the point of order 2, canonical). R = s times B plus that point, canonical; S = s, with s the smallest value from 1 for which k is odd | reject | accept |
+
+### 12.9 Log leaves and a list of link addresses
+
+Log leaf of position 1 (one record): 54 bytes, digest `0127b2343f710ad8fdd4a0046cc2f5c213c5b4b3251eaf08631af79bc3773deabc`.
+
+Log leaf of position 15 (a group): the bytes of `[range, 15, G, [D_1, D_2]]` have 125 bytes; digest `01e95380eadb4e5fafae4809af12723ec922c93a2c939033da21d9e2f233989565`.
+
+List of two link addresses below `1.5` (the link of position 4 and a second TEST value, label `link-2`), in address order: bytes `8255110111057e0c51463470b449b90e26e419a6b1001e55110111057e4a0ff8edc9a28931aa7c128fc09ac7bc`, digest `01c1d6c60e39b824a036cb6e423582aa2229f61c76f3b030eed9be83e414253893`. The digest of the empty list (bytes `80`) is `01b89ffad23485844cc588f345e08872a8025ae18b9977178216a04e065baf6643`.
+
+### 12.10 Input items and the log: a TEST chain of 23 items
+
+Items 1 to 9 are the requests and the input of a keeper that give the log of section 12.5. Item 10 is `[1, 66, {}]`, a record of a different range: the first program rejects it. Items 11 to 13 make, end and erase the identity `1.9` (12.11). Items 14 to 23 show consent across two keepers (12.12). The complete bytes of each item and of each entry, with the item digests, are in the file.
+
+| Item | Kind | Bytes | Positions |
+|---|---|---|---|
+| 1 | 64 | 545 | 1 |
+| 2 | 64 | 546 | 2 |
+| 3 | 64 | 328 | 3 |
+| 4 | 64 | 830 | 4, 5, 6 |
+| 5 | 64 | 351 | 7, 8, 9 |
+| 6 | 65 | 221 | 10, 11, 12 |
+| 7 | 64 | 279 | 13 |
+| 8 | 64 | 114 | 14 |
+| 9 | 64 | 1204 | 15 |
+| 10 | 66 | 5 | none (rejected) |
+| 11 | 64 | 606 | 16 |
+| 12 | 64 | 279 | 17 |
+| 13 | 64 | 114 | 18 |
+| 14 | 64 | 549 | 19 |
+| 15 | 64 | 822 | 20, 21, 22 |
+| 16 | 64 | 346 | 23 |
+| 17 | 64 | 842 | 24, 25, 26 |
+| 18 | 64 | 405 | 27, 28, 29 |
+| 19 | 64 | 366 | 30 |
+| 20 | 64 | 843 | 31, 32, 33 |
+| 21 | 64 | 297 | 34, 35 |
+| 22 | 64 | 843 | 36, 37, 38 |
+| 23 | 64 | 405 | 39, 40, 41 |
+
+The input of a keeper (item 6) has 221 bytes. It is the record of position 10 without keys 4 and 5.
+
+The chain has 42 entries: 41 position entries and 1 rejection entry.
+
+**The first entry, complete** (140 bytes; item 1, position 1, origin 1; key 2 is the database digest; key 8, `places`, is the byte `01`: record 1 had a payload entry):
+
+```
+83011850a8005075da77d188188607e54c2e854cbf203201010258210126d2ce092ebb82e6bc90e7f179fb8b0ba5fc38
+88845ffb3758bb96c40c47683203010458210127b2343f710ad8fdd4a0046cc2f5c213c5b4b3251eaf08631af79bc377
+3deabc0501065821013887ff7da31f9db04d110c7b3b7621bb23bf3542fd081dd4cf9f1fc0912a1f4d084101
+```
+
+**The rejection entry** (item 10, code `unsupported-foreign-record`): 126 bytes, digest `01514629b266bc406fb30c2c0ee49ca1f8b392ab62ecce9f5ddda08f4b9c5bfff7`.
+
+**The head of the chain** (the digest of the entry of item 23, position 41): `0143dd60bc3981978cd9549385c4e676854117a15bbc9766730643c346bee4135a`.
+
+### 12.11 The payload of an identity, and its erase
+
+The identity `1.9` (type `0.4.1`, keeper `0.99.1`) has one TEST key, from the seed SHA-256 of `hn/db/TEST-KEY/3`: `23bc3ce1592ba455711fe1de61e9514c2a9e5c7b75006a1e2876200165660e8c`. Its payload (kind 33, 72 bytes, complete):
+
+```
+83011821a200818201582023bc3ce1592ba455711fe1de61e9514c2a9e5c7b75006a1e2876200165660e8c01581a6964
+656e7469747920312e393a2070726f66696c652074657874
+```
+
+| Value | Digest |
+|---|---|
+| Keys digest `H_d("hn/db/id-keys/v1", bytes of the keys)` | `01881a767c261fd87ea82ae453b93cfeec99e5673901c0c2a7d6aa98d08d1d57b5` |
+| Rest digest `H_d("hn/db/payload/v1", salt ‖ rest)`, salt label `salt/I` | `015c033749429c38095663b85af475f4bef345aa655e3c613c1ffb6373672d4650` |
+| `pd` = `H_d("hn/db/id-payload/v1", keys digest ‖ rest digest)` | `01a69ea1f639f96b44889b86e63e22b79d2abc5dfb231a7afe2166b5e140aa33dd` |
+
+| Pos. | Record | Bytes | Record digest |
+|---|---|---|---|
+| 16 | Identity `1.9`, version 1 | 487 | `01a0470f678c21e0a0e505d24192c8c1c44a70c227a89a9c3d46c899aaf929d4c0` |
+| 17 | Identity `1.9`, version 2, "ended", signed | 270 | `0183f121f81d0d6f22ee0567c54cdfdb78003114a2a1b550e84f8aa83dabb58751` |
+| 18 | Erase record of `1.9` | 105 | `013de76558fbeb28018c4e119b17f4834f86cc9baa0be95531c4a87ceb1dd2c052` |
+
+After the erase of position 18, the store keeps the keys (the array of key 0 of the payload) and the rest digest. It removes the rest and the salt. A range computes the keys digest from the kept keys and `pd` from the two digests; the result is `pd` of versions 1 and 2. The tool tests this.
+
+### 12.12 Consent across two keepers (0.1.3.7.4, policy form 1)
+
+Items 14 to 23. The object `1.11` has the keeper `0.99.2`; `1.8` has `0.99.1`. Each link has the anchor `1.8` and the first keeper `0.99.1`. Versions 2 and 3 of `relates` (signed by its root keeper `0.99.2`) have the consent "each participant"; version 3 has `sign_n` 1. The causes that name `1.8` use form 2 (member 1 of position 15). The bytes and digests are in the file.
+
+| Item | Pos. | Record | Bytes |
+|---|---|---|---|
+| 14 | 19 | Object `1.11`, version 1, keeper `0.99.2` | 487 |
+| 15 | 20 | Link P, version 1, "proposed": `holds-name`, `holder` = `1.8`, `name` = `1.11` | 775 |
+| 15 | 21 | Disposition of `1.8` for P: "refused" (item 6; the link is "proposed") | 188 |
+| 15 | 22 | Disposition of `1.11` for P: "refused" (item 6; form 1 gives "no": 0.1.3.7.4, vector D1) | 187 |
+| 16 | 23 | Link type `relates`, version 2: consent "each participant", no `sign_n` | 253 |
+| 17 | 24 | Link M, version 1, "proposed": `relates` version 2, `from` = `1.8`, `to` = `1.11` | 795 |
+| 17 | 25 | Disposition of `1.8` for M: "refused" (item 6) | 189 |
+| 17 | 26 | Disposition of `1.11` for M: "refused" (item 6) | 188 |
+| 18 | 27 | Link M, version 2, "active", signed by `0.99.1` and `0.99.2` | 396 |
+| 18 | 28 | Disposition of `1.8` for M: "accepted" (item 5; form 1: P8) | 281 |
+| 18 | 29 | Disposition of `1.11` for M: "accepted" (item 5; 0.1.3.7.4, D11, clause c) | 280 |
+| 19 | 30 | Link type `relates`, version 3: consent "each participant", `sign_n` 1 | 271 |
+| 20 | 31 | Link M2, version 1, "proposed": `relates` version 3 | 796 |
+| 20 | 32 | Disposition of `1.8` for M2: "refused" (item 6) | 189 |
+| 20 | 33 | Disposition of `1.11` for M2: "refused" (item 6) | 188 |
+| 21 | 34 | Link M2, version 2, "active", signed by `0.99.1` only | 288 |
+| 21 | 35 | Disposition of `1.8` for M2: "accepted" (item 5; form 1: P8). No record for `1.11`: form 1 gives "no" (D12) | 281 |
+| 22 | 36 | Link M3, version 1, "proposed": `relates` version 3 | 796 |
+| 22 | 37 | Disposition of `1.8` for M3: "refused" (item 6) | 189 |
+| 22 | 38 | Disposition of `1.11` for M3: "refused" (item 6) | 188 |
+| 23 | 39 | Link M3, version 2, "active", signed by `0.99.1` and `0.99.2` | 396 |
+| 23 | 40 | Disposition of `1.8` for M3: "accepted" (item 5; form 1: P8) | 281 |
+| 23 | 41 | Disposition of `1.11` for M3: "accepted" (item 5; D13, clause d) | 280 |
+

@@ -1,0 +1,44 @@
+MANIFEST (W2d of 0.1.3.7.6): the model revision and its output
+
+Python 3.14.4
+
+Model files (SHA-256):
+  dm_model8.py     975315086074a36ae7c1d3f2594b9add4a78f2b197bd4ed1657340078137040b
+  sm_cases.py      1cdde90b8d52971138d5fd9f3e7e6bad2703bf5a892f559d63820cb9792d66b8
+  sm_harness.py    462300f9885921fa11c92b8d2c0472c27ff1b1fcc9230fd12335404507102489
+  sm_model.py      56e80cbbfd0dac51de2a028c6a121f63b1794c344b994cd660228c5694ea464b
+  sm_pin.py        8143fc5309b40671747b97a637f1bda1d9fb4817671d63565fc22de8ab890e00
+  sm_probes.py     478cfadfc932a1360308d2c7daefb378f8ac9d01ac0b38ffbda35a27443eb600
+  sm_traces.py     7ee3a72f4b361338b3c435b6c46f3041fb1629df8ee2fb0d6bf5f12183bdc324
+
+Input specifications (SHA-256):
+  0.1.3.7.2        c30c7d9478a883e0ed878cfdc258cae178cf51561b96d914523d8ac69110eac0
+  0.1.3.7.4        c7e5432b7ffd1589f6ede73b3dcb1c16725be32f389bf2152ab365e39bc93806
+  0.1.3.7.1        b34ed6c8819baca922cdc06c1b59facb1a5d4c11c65a9decd097d3e0b33d7eab
+  0.1.3.7.5        9b533480003c8fedb27bfc3fe856f1f435753f03bd0ec7ab60ce5fd816a3e12e
+  FMT tool         3caa3bb6ecd5fcbb5acd81c6a9e6467524e1c64247b986a3f7efa1f28f4fa6d9
+
+Runs (the latest of each; the log is the complete output):
+  sm_cases big               ca74bd6b835e8c040e875a502d712d88af44f474550c9bad735f19b228f29219  sm_logs/sm_cases_big.txt  python sm_cases.py big   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_cases biga1a            9eedeb52713e2e878bdddf894e89fcd2a7aad1b1694678ff6e28f42a9d9012fa  sm_logs/sm_cases_biga1a.txt  python sm_cases.py biga1a   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_cases biglist           c27eaf4af3cd866a745f9b74fd90a74cb86156cb8261f0f3c614e46642860255  sm_logs/sm_cases_biglist.txt  python sm_cases.py biglist   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_cases new               8f19f3db110cb09f6ac6519c028435c50adf5cb5a2141eedd28c9b9e1acab6d4  sm_logs/sm_cases_new.txt  python sm_cases.py new
+  sm_harness g-absent        a3691c3832caf61a8c456a7fa44bc41cd6e989f35715fb775ee567fd5561c4bc  sm_logs/sm_harness_g-absent.txt  python sm_harness.py g-absent   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness g-anchor        49ad82d582ea483602e3fbe384629f383c90ad6735c7b55c795e4e42867a01bc  sm_logs/sm_harness_g-anchor.txt  python sm_harness.py g-anchor   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness g-ends          3f40a3cb5c076ba08f19e94231c238c43abb1db531442815d2ad12608290652a  sm_logs/sm_harness_g-ends.txt  python sm_harness.py g-ends   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness g-link          9ee98d44f65fe67416dd8aa51b1d9434cdfdc886addec877811bb00d6c9a9e8f  sm_logs/sm_harness_g-link.txt  python sm_harness.py g-link   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness g-transfer      27ae48455529916bb4e996f2b6e75be27f45118a92e5cf2f498a2a4e2afcc9c5  sm_logs/sm_harness_g-transfer.txt  python sm_harness.py g-transfer   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness g-two           bc793785640e6936941ddc19456bd6631f9e7ba2d2eb990356f0db793a4ff57b  sm_logs/sm_harness_g-two.txt  python sm_harness.py g-two   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness hard            f28ff21b55ff3a5966b6f7c4e9299474165fecbfd2c835ccf64d07f74f3b56d6  sm_logs/sm_harness_hard.txt  python sm_harness.py hard   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness hard-ends       b75306c0059fc3d78767dcf278805d845af11e413f47417756eccb39bb801015  sm_logs/sm_harness_hard-ends.txt  python sm_harness.py hard-ends   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness hard-policy     24b885f06c5fa3b5fdf5e800838fc23a037ebdc2eef5f179bc4129709549a2d8  sm_logs/sm_harness_hard-policy.txt  python sm_harness.py hard-policy   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness hard3           db494ad58585008a2a6404235c808312b53ce9be6bf2fa9204f9e5222de466f9  sm_logs/sm_harness_hard3.txt  python sm_harness.py hard3   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness sig-group       a73064ca8d596c12913e11ef581b39f1477d33199a0a3ea75e76f63e259555f7  sm_logs/sm_harness_sig-group.txt  python sm_harness.py sig-group   (STALE: a model file changed after the run: sm_model.py)
+  sm_harness soft            361d3eda0419d40417438293ba96c21d097b248eca2e77d9a7f0d984e75c7eac  sm_logs/sm_harness_soft.txt  python sm_harness.py soft   (STALE: a model file changed after the run: sm_model.py)
+  sm_probes                  49077e2f74dc270f285393d455e35e89df021c746cca59ae9b521e0353fc9a72  sm_logs/sm_probes.txt  python sm_probes.py   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both             7439e96dedff1a09bc15f275d2e78e1f1c8b74e8b5d69fdc93f1676c026d4993  sm_logs/sm_traces_both.txt  python sm_traces.py   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both mode=dirty  7439e96dedff1a09bc15f275d2e78e1f1c8b74e8b5d69fdc93f1676c026d4993  sm_logs/sm_traces_both_mode-dirty.txt  python sm_traces.py both mode=dirty   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both mode=list   7439e96dedff1a09bc15f275d2e78e1f1c8b74e8b5d69fdc93f1676c026d4993  sm_logs/sm_traces_both_mode-list.txt  python sm_traces.py both mode=list   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both mode=list9  7439e96dedff1a09bc15f275d2e78e1f1c8b74e8b5d69fdc93f1676c026d4993  sm_logs/sm_traces_both_mode-list9.txt  python sm_traces.py both mode=list9   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces new mode=list8   0395af01403e55d436dce942fb103b761cb016bc9a07cbb991697d6cba64a8ea  sm_logs/sm_traces_new_mode-list8.txt  python sm_traces.py new mode=list8   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces selfcheck        0abb4739aeeaebf74de6eb8704c38222e52631a49c08922171b5666ca9b31b2d  sm_logs/sm_traces_selfcheck.txt  python sm_traces.py selfcheck   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)

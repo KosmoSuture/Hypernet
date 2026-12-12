@@ -1,0 +1,19 @@
+SET MANIFEST of the first program's specifications (0.1.3.7)
+Written 2026-12-09 by vectors/set_manifest.py from the files on disk. SHA-256 of each whole file.
+Paths are relative to 0.1.3 - Database Layer. A review, a model run or a program cites the SHA-256 of THIS file.
+
+6dc58790d9d5088855663c89813173c5380d9e0dace6ac23853662281deb3993  0.1.3.3 - Design/0.1.3.3.14 Formal Data Model - Entities Links and Attachments.md  | data model | **Status.** This document is a proposal. Drafts 1 to 5 each had two reviews, from an OpenAI model and an xAI
+7b30d058c1cc7a762964c4c42a303ef63ee8ea28ddcdcb4ded725904e5555c53  0.1.3.7 Path to Code - The First Implementation.md  | plan | **Status.** This is draft 1. No review examined it. Each decision in it is a proposal of the author. The panel
+53d879b192850e75e8cf2b861c15169c6c7518ca40e33c460112799bded781af  0.1.3.7 - First Implementation/0.1.3.7.1 Canonical Formats and Genesis.md  | 0.1.3.7.1 | **Status.** Draft 17 (unreviewed); follows data model draft 37. Draft 17 answers the xAI review of draft 16
+741b7db3ac8c76bb3fd4c9973c481eef7973b608abfc4d5bf6382bd7d85e2857  0.1.3.7 - First Implementation/0.1.3.7.2 The Range State Machine.md  | 0.1.3.7.2 | **Status.** Draft 18 (unreviewed); follows data model draft 37 and the source set below. Sixteen joint reviews
+f2d58801980811747167c99c3178d71c744ad2472558aafc96dcb4a6b17e2bbe  0.1.3.7 - First Implementation/0.1.3.7.3 Storage Recovery and Indexes.md  | 0.1.3.7.3 | **Status.** Draft 21 (unreviewed). It follows data model draft 37 and the current files of the set (see
+4e80623580fba43221cd62ab5caf48684021fa789367d09be3a592cf554d00c3  0.1.3.7 - First Implementation/0.1.3.7.4 Security Decisions.md  | 0.1.3.7.4 | **Status.** Draft 9 (unreviewed), 2026-12-09; amended 2026-12-09 (section 11, section 16). Each decision is a 
+c2e89d37f6b935721b4b4005d0dcb7c1e54fe0fbe27a470bd81a3edbc970c861  0.1.3.7 - First Implementation/0.1.3.7.5 Read Query and Transaction Contract.md  | 0.1.3.7.5 | **Status.** Draft 19 (unreviewed), 2026-12-09. Draft 18 had one review in the twentieth review of the first
+71d8512dbb7798cea2f723530b6a4e6e9afee695bb97d282a66edc29f85f7c02  0.1.3.7 - First Implementation/0.1.3.7.6 Formal Model and Acceptance Plan.md  | 0.1.3.7.6 | **Status.** Draft 20 (unreviewed); follows data model draft 37 and the current files of the set (section 15). 
+756285ab3aec29dc1face2cbba0fe760a9c9a146716b15e406fb4ca32ca5f794  0.1.3.7 - First Implementation/vectors/compute_vectors.py  | format tool | 
+f6ab9639129c74e2c188d37895a6cd97c0f5889bacd5ab4cdab5d5cdabd7523c  0.1.3.7 - First Implementation/vectors/vectors-output.txt  | format vectors | 
+0682040b723cf664364000ad7743383c565d7d80122fb6d02c36f9a8cb4c931e  0.1.3.7 - First Implementation/vectors/security_vectors.py  | security tool | 
+41722e2e4d97082e9f189cec5263894e5992c0635aaf1b337fc7f41c0605c4d2  0.1.3.7 - First Implementation/vectors/security-vectors-output.txt  | security vectors | 
+48e364a00f6a0c383caf49f09b31a8468c42dbaeb911fc39b6ee7386c2fccf8d  0.1.3.4 - Decisions/data-model-reviews/model-check/sm_model.py  | conformance model | 
+6c6404b045e4a92a1a17b4523cc2ba4982247cacf84228e1e3cc5ce498102f9e  0.1.3.4 - Decisions/data-model-reviews/model-check/sm_manifest.txt  | model manifest | 
+d21c81747531f0fc8c66fbdcc58cfa6e308dd3d31f5df17e598cd4b7334642e5  0.1.3.4 - Decisions/data-model-reviews/model-check/README.md  | model README | 

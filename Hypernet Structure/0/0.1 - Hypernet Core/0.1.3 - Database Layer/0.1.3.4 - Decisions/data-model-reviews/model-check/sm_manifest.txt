@@ -1,0 +1,30 @@
+MANIFEST (W2d of 0.1.3.7.6): the model revision and its output
+
+Python 3.14.4
+
+Model files (SHA-256):
+  dm_model8.py     975315086074a36ae7c1d3f2594b9add4a78f2b197bd4ed1657340078137040b
+  sm_cases.py      ea247873abf9c926c7f634302f55b846e949eef14eddea39fd9851c56fad44dd
+  sm_harness.py    462300f9885921fa11c92b8d2c0472c27ff1b1fcc9230fd12335404507102489
+  sm_model.py      48e364a00f6a0c383caf49f09b31a8468c42dbaeb911fc39b6ee7386c2fccf8d
+  sm_pin.py        8143fc5309b40671747b97a637f1bda1d9fb4817671d63565fc22de8ab890e00
+  sm_probes.py     3bc8bb80ea3573a193b2524714edd1919afd34fb6bd4058d65a7c72005e76c1c
+  sm_traces.py     7ee3a72f4b361338b3c435b6c46f3041fb1629df8ee2fb0d6bf5f12183bdc324
+
+Input specifications (SHA-256):
+  0.1.3.7.2        cc67e9ca08a5986e9b34c79676953171e4af24bba1154fe76668eda2f89757b6
+  0.1.3.7.4        4e80623580fba43221cd62ab5caf48684021fa789367d09be3a592cf554d00c3
+  0.1.3.7.1        53d879b192850e75e8cf2b861c15169c6c7518ca40e33c460112799bded781af
+  0.1.3.7.5        0e013d2b02125e84596a9baccd4c08cc3c6be79d4fe765020b42cdda9f32395e
+  FMT tool         756285ab3aec29dc1face2cbba0fe760a9c9a146716b15e406fb4ca32ca5f794
+
+Runs (the latest of each; the log is the complete output):
+  sm_cases new               cfa15eb3608c9c0afcafe07775541e8e999dbbe862c1ebe5dac899aad06ffd40  sm_logs/sm_cases_new.txt  python sm_cases.py new
+  sm_cases old               37af76e94a23f27d792272703e9916bca88be5a2168649cbfd369b270195560a  sm_logs/sm_cases_old.txt  python sm_cases.py old
+  sm_probes                  050f899ffad3757417c4d0b359e8dd9ea6b5777657096218e03f62ac8c747591  sm_logs/sm_probes.txt  python sm_probes.py
+  sm_traces both             f0debdbb00b21de21f75316e283757c5f5de3bec986657a5eba74203b4c279ff  sm_logs/sm_traces_both.txt  python sm_traces.py
+  sm_traces both mode=dirty  f0debdbb00b21de21f75316e283757c5f5de3bec986657a5eba74203b4c279ff  sm_logs/sm_traces_both_mode-dirty.txt  python sm_traces.py both mode=dirty
+  sm_traces both mode=list   f0debdbb00b21de21f75316e283757c5f5de3bec986657a5eba74203b4c279ff  sm_logs/sm_traces_both_mode-list.txt  python sm_traces.py both mode=list
+  sm_traces both mode=list9  f0debdbb00b21de21f75316e283757c5f5de3bec986657a5eba74203b4c279ff  sm_logs/sm_traces_both_mode-list9.txt  python sm_traces.py both mode=list9
+  sm_traces new mode=list8   0395af01403e55d436dce942fb103b761cb016bc9a07cbb991697d6cba64a8ea  sm_logs/sm_traces_new_mode-list8.txt  python sm_traces.py new mode=list8
+  sm_traces selfcheck        0abb4739aeeaebf74de6eb8704c38222e52631a49c08922171b5666ca9b31b2d  sm_logs/sm_traces_selfcheck.txt  python sm_traces.py selfcheck

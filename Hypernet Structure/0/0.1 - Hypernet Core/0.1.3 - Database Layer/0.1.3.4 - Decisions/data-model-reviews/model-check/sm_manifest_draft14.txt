@@ -1,0 +1,29 @@
+MANIFEST (W2d of 0.1.3.7.6): the model revision and its output
+
+Python 3.14.4
+
+Model files (SHA-256):
+  dm_model8.py     975315086074a36ae7c1d3f2594b9add4a78f2b197bd4ed1657340078137040b
+  sm_cases.py      eccaebd52863acfe354b8443ef815f979cb572be404ed23838f406bbb66fbb69
+  sm_harness.py    462300f9885921fa11c92b8d2c0472c27ff1b1fcc9230fd12335404507102489
+  sm_model.py      8fd056b8c9498a69b95d09cee002c91be0cdab9c08ba8276f15d1b1e4a94b9aa
+  sm_pin.py        8143fc5309b40671747b97a637f1bda1d9fb4817671d63565fc22de8ab890e00
+  sm_probes.py     478cfadfc932a1360308d2c7daefb378f8ac9d01ac0b38ffbda35a27443eb600
+  sm_traces.py     7ee3a72f4b361338b3c435b6c46f3041fb1629df8ee2fb0d6bf5f12183bdc324
+
+Input specifications (SHA-256):
+  0.1.3.7.2        a2dffee23fde31b6aa751a0cf946d6438a6a688dd664bea4e187067406c17acd
+  0.1.3.7.4        614177b0546afe5ad975ca1d80700b5a6b33a64c9d884b66e13f6106dce2e371
+  0.1.3.7.1        23d1424784bfe3930fafa9d7b0b8b76c395054d302c5d374778a5f2c8e2354f9
+  0.1.3.7.5        5646139c5ed1141f56e67cddf5f42dea219cceefe7a81ce3d30acce5cd707657
+  FMT tool         3f0ca64e8de4d529392a98fa1dc9ef43b614051784a54ffea77aecfe89886479
+
+Runs (the latest of each; the log is the complete output):
+  sm_cases new               cb2557f12b23858fed144a2216496a673e6d8a274a7b1ad6ed825a374a07cc1a  sm_logs/sm_cases_new.txt  python sm_cases.py new
+  sm_probes                  1825103653147b9d82714606dbce95710d4d4054784bfadf2743913867c39688  sm_logs/sm_probes.txt  python sm_probes.py   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both             35e8b9f574605ad2494ba92b633187422b9370a90ff0ab1a2901ebd92c86f27b  sm_logs/sm_traces_both.txt  python sm_traces.py   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both mode=dirty  35e8b9f574605ad2494ba92b633187422b9370a90ff0ab1a2901ebd92c86f27b  sm_logs/sm_traces_both_mode-dirty.txt  python sm_traces.py both mode=dirty   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both mode=list   35e8b9f574605ad2494ba92b633187422b9370a90ff0ab1a2901ebd92c86f27b  sm_logs/sm_traces_both_mode-list.txt  python sm_traces.py both mode=list   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces both mode=list9  35e8b9f574605ad2494ba92b633187422b9370a90ff0ab1a2901ebd92c86f27b  sm_logs/sm_traces_both_mode-list9.txt  python sm_traces.py both mode=list9   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces new mode=list8   0395af01403e55d436dce942fb103b761cb016bc9a07cbb991697d6cba64a8ea  sm_logs/sm_traces_new_mode-list8.txt  python sm_traces.py new mode=list8   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
+  sm_traces selfcheck        0abb4739aeeaebf74de6eb8704c38222e52631a49c08922171b5666ca9b31b2d  sm_logs/sm_traces_selfcheck.txt  python sm_traces.py selfcheck   (STALE: a model file changed after the run: sm_cases.py, sm_model.py)
