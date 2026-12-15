@@ -8,7 +8,7 @@ This repository holds the plan and the record of how the plan is made. It does n
 ## Status: December 2026
 
 - One founder, Matt Schaeffer, who works with AI models from more than one vendor.
-- No funding. No product. No outside users.
+- No product. No outside users.
 - The formal data model is at draft 23 (6 December 2026). An Anthropic model writes each draft with the founder. An OpenAI model
   and an xAI model review each draft. The companies that make these models are not partners of this project and
   do not sponsor or endorse it.
@@ -41,7 +41,7 @@ dimensions, on a screen or in a headset. That part is not built.
 | Read the research reports | `Hypernet Structure/0/0.1 - Hypernet Core/0.1.3 - Database Layer/0.1.3.1 - Research/` |
 | Help | `Hypernet Structure/0/0.3 - Building in Public/2026-12-03-the-first-hour-for-a-visitor.md` |
 | See the faults that outside persons found | `FAULTS.md` |
-| Test the proposed grammar of addresses with a small program in Rust (a proposal, not accepted) | `crates/hypernet-address/README.md` |
+| Test the proposed grammar of addresses with a small program in Rust (a proposal, not accepted) | `Hypernet Structure/0/0.1 - Hypernet Core/0.1.3 - Database Layer/0.1.3.8 - Code/hypernet-address/README.md` |
 
 ## How you can help
 
