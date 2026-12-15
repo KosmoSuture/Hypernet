@@ -7,7 +7,7 @@ This document is written to the STE writing rules (documentation standard 0.1.3.
 two). Sections 7 and 8 give the answers to their findings. In a confirmation round on this proposal, the two
 said that the library can be published; one asked for a correction in section 6, which is applied. The reviews
 are in `reviews/`. An
-experimental library in Rust (`crates/hypernet-address`) implements this proposal so that persons can test it.
+experimental library in Rust (`Hypernet Structure/0/0.1 - Hypernet Core/0.1.3 - Database Layer/0.1.3.8 - Code/hypernet-address`) implements this proposal so that persons can test it.
 
 **Warning.** The library is not a database interface. Do not store, exchange or index its values as database
 identifiers. Each choice in this proposal can change with no compatibility. If the library and this proposal
